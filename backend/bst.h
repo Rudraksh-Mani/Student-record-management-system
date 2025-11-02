@@ -2,82 +2,74 @@
 #define BST_H
 
 #include "student.h"
+#include <iostream>
+using namespace std;
 
-struct Node {
+class BSTNode {
+public:
     Student data;
-    Node* left;
-    Node* right;
-    Node(Student s) : data(s), left(nullptr), right(nullptr) {}
+    BSTNode *left;
+    BSTNode *right;
+
+    BSTNode(Student s) : data(s), left(nullptr), right(nullptr) {}
 };
 
 class BST {
 private:
-    Node* root;
+    BSTNode *root;
 
-    Node* insert(Node* node, Student s) {
-        if (!node) return new Node(s);
-        if (s.id < node->data.id)
+    BSTNode* insert(BSTNode* node, Student s) {
+        if (!node) return new BSTNode(s);
+        if (s < node->data)
             node->left = insert(node->left, s);
-        else if (s.id > node->data.id)
+        else if (s > node->data)
             node->right = insert(node->right, s);
         return node;
     }
 
-    Node* search(Node* node, int id) {
-        if (!node || node->data.id == id) return node;
-        if (id < node->data.id) return search(node->left, id);
-        return search(node->right, id);
+    BSTNode* findMin(BSTNode* node) {
+        while (node && node->left) node = node->left;
+        return node;
     }
 
-    void inorder(Node* node) {
+    BSTNode* remove(BSTNode* node, int roll) {
+        if (!node) return nullptr;
+
+        if (roll < node->data.roll)
+            node->left = remove(node->left, roll);
+        else if (roll > node->data.roll)
+            node->right = remove(node->right, roll);
+        else {
+            if (!node->left) {
+                BSTNode* temp = node->right;
+                delete node;
+                return temp;
+            } else if (!node->right) {
+                BSTNode* temp = node->left;
+                delete node;
+                return temp;
+            } else {
+                BSTNode* temp = findMin(node->right);
+                node->data = temp->data;
+                node->right = remove(node->right, temp->data.roll);
+            }
+        }
+        return node;
+    }
+
+    void inorder(BSTNode* node) {
         if (!node) return;
         inorder(node->left);
         node->data.display();
         inorder(node->right);
     }
 
-    Node* findMin(Node* node) {
-        while (node->left) node = node->left;
-        return node;
-    }
-
-    Node* remove(Node* node, int id) {
-        if (!node) return node;
-        if (id < node->data.id)
-            node->left = remove(node->left, id);
-        else if (id > node->data.id)
-            node->right = remove(node->right, id);
-        else {
-            if (!node->left) return node->right;
-            else if (!node->right) return node->left;
-            Node* temp = findMin(node->right);
-            node->data = temp->data;
-            node->right = remove(node->right, temp->data.id);
-        }
-        return node;
-    }
-
 public:
     BST() : root(nullptr) {}
 
     void insert(Student s) { root = insert(root, s); }
-
-    void search(int id) {
-        Node* res = search(root, id);
-        if (res)
-            res->data.display();
-        else
-            cout << "Student not found!\n";
-    }
-
-    void remove(int id) { root = remove(root, id); }
-
-    void display() {
-        cout << "\n--- Student Records (Inorder) ---\n";
-        inorder(root);
-    }
-
-    Node* getRoot() { return root; }
+    void remove(int roll) { root = remove(root, roll); }
+    void display() { inorder(root); }
 };
 
 #endif
