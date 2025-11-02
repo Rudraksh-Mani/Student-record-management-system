@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Top 5 Students</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="text-align:center; background:#141e30; color:white;">
+<h1>🏆 Top 5 Students by Marks</h1>
+<canvas id="topChart" width="400" height="200"></canvas>
+<script>
+async function loadChart() {
+  const res = await fetch("/students/top5");
+  const data = await res.json();
+  const ctx = document.getElementById("topChart");
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: data.map(s => s.name),
+      datasets: [{
+        label: "Marks",
+        data: data.map(s => s.marks),
+        backgroundColor: "gold"
+      }]
+    }
+  });
+}
+loadChart();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "rollNo": "2417147",
+    "name": "Parth",
+    "department": "COE",
+    "marks": 43
+  },
+  {
+    "rollNo": "2417146",
+    "name": "Rudraksh Mani sharma",
+    "department": "CSE",
+    "marks": 91
+  },
+  {
+    "rollNo": "2417148",
+    "name": "Garv",
+    "department": "AIML",
+    "marks": 34
+  },
+  {
+    "rollNo": "2417149",
+    "name": "Yuvraj",
+    "department": "Mechanical",
+    "marks": 10
+  },
+  {
+    "rollNo": "2417135",
+    "name": "Nishant",
+    "department": "AIDS",
+    "marks": 40
+  },
+  {
+    "rollNo": "2417150",
+    "name": "Rahul",
+    "department": "AIML",
+    "marks": 65
+  }
+]
